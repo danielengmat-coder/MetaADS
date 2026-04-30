@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Meta Ads - High-Ticket Auto</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animação suave para as abas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-200 p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <i data-lucide="car" class="text-blue-500 w-8 h-8"></i>
+                <h1 class="text-2xl md:text-3xl font-bold text-white">Dashboard Meta Ads</h1>
+            </div>
+            <p class="text-slate-400">Performance e Otimização para Carros Premium & Luxo</p>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="flex bg-slate-800 p-1 rounded-lg border border-slate-700 w-fit">
+            <button id="btn-metrics" onclick="switchTab('metrics')" class="px-4 py-2 rounded-md text-sm font-medium transition-all bg-blue-600 text-white shadow-md">
+                Métricas e Metas
+            </button>
+            <button id="btn-tactics" onclick="switchTab('tactics')" class="px-4 py-2 rounded-md text-sm font-medium transition-all text-slate-400 hover:text-white">
+                Matriz Tática
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= ABA 1: MÉTRICAS ================= -->
+    <div id="content-metrics" class="space-y-8 animate-fade-in">
+        
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Card 1 -->
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg hover:border-blue-500 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">CTR (Taxa de Clique)</h3>
+                        <p class="text-3xl font-bold text-white mt-1">> 1.5%</p>
+                    </div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-blue-400">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="check-circle-2" class="text-emerald-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-emerald-400">Ideal:</strong> Acima de 1.5%</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="alert-triangle" class="text-amber-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-amber-400">Alerta:</strong> 1.0% a 1.4%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-700 pt-3">
+                        Abaixo de 1.0%: O criativo não atrai o público classe A ou a segmentação está errada.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg hover:border-blue-500 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">CPL (Custo por Lead)</h3>
+                        <p class="text-3xl font-bold text-white mt-1">R$ 30 a 50</p>
+                    </div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-blue-400">
+                        <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="check-circle-2" class="text-emerald-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-emerald-400">Ideal:</strong> R$ 30,00 a R$ 50,00</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="alert-triangle" class="text-amber-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-amber-400">Alerta:</strong> R$ 60,00 a R$ 100,00</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-700 pt-3">
+                        CPL muito baixo (< R$ 15): Cuidado com curiosos. Aumente a fricção do anúncio.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg hover:border-blue-500 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Qualificação (MQL)</h3>
+                        <p class="text-3xl font-bold text-white mt-1">> 40%</p>
+                    </div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-blue-400">
+                        <i data-lucide="filter" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="check-circle-2" class="text-emerald-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-emerald-400">Ideal:</strong> Mais de 40% dos leads</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="alert-triangle" class="text-amber-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-amber-400">Alerta:</strong> Apenas 20% a 30%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-700 pt-3">
+                        Filtre utilizando preço ou formulários com perguntas de qualificação rigorosas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg hover:border-blue-500 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">ROAS Esperado</h3>
+                        <p class="text-3xl font-bold text-white mt-1">20x a 30x</p>
+                    </div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-blue-400">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="check-circle-2" class="text-emerald-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-emerald-400">Ideal:</strong> > 30x</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i data-lucide="alert-triangle" class="text-amber-400 mr-2 w-4 h-4"></i>
+                        <span class="text-slate-300"><strong class="text-amber-400">Alerta:</strong> < 15x</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-700 pt-3">
+                        No High-Ticket, um único negócio fechado cobre meses de investimento em anúncios.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Secondary Metrics Table -->
+        <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+            <div class="p-6 border-b border-slate-700 flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="text-blue-400 w-5 h-5"></i>
+                <h2 class="text-xl font-semibold text-white">Indicadores Secundários e Diagnóstico</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-900/50 text-slate-400">
+                        <tr>
+                            <th class="p-4 font-medium">Métrica</th>
+                            <th class="p-4 font-medium">Atenção (Alerta)</th>
+                            <th class="p-4 font-medium">Meta Otimizada</th>
+                            <th class="p-4 font-medium">Diagnóstico / Como Corrigir</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700/50">
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="p-4 font-medium text-white flex items-center gap-2">
+                                <i data-lucide="zap" class="text-slate-400 w-4 h-4"></i> CPC (Custo por Clique)
+                            </td>
+                            <td class="p-4 text-amber-400">R$ 3,00 a R$ 5,00</td>
+                            <td class="p-4 text-emerald-400 font-medium">R$ 1,50 a R$ 2,50</td>
+                            <td class="p-4 text-slate-400">Leilão caro ou CTR ruim. Melhore a qualidade cinematográfica do vídeo.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="p-4 font-medium text-white flex items-center gap-2">
+                                <i data-lucide="users" class="text-slate-400 w-4 h-4"></i> Frequência (Frio)
+                            </td>
+                            <td class="p-4 text-amber-400">Máximo 2.5</td>
+                            <td class="p-4 text-emerald-400 font-medium">1.2 a 1.8</td>
+                            <td class="p-4 text-slate-400">Público esgotado. Renove criativos ou amplie o tamanho do público (Lookalike maior).</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="p-4 font-medium text-white flex items-center gap-2">
+                                <i data-lucide="message-circle" class="text-slate-400 w-4 h-4"></i> Conversão em Venda
+                            </td>
+                            <td class="p-4 text-amber-400">Menos de 1%</td>
+                            <td class="p-4 text-emerald-400 font-medium">1.5% a 2.5%</td>
+                            <td class="p-4 text-slate-400">Se o lead for bom e não vende, o gargalo está no atendimento da equipa comercial.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ABA 2: TÁTICAS ================= -->
+    <div id="content-tactics" class="space-y-6 hidden animate-fade-in">
+        
+        <!-- Action Plan Banner -->
+        <div class="bg-gradient-to-r from-blue-900/40 to-slate-800 border border-blue-800 rounded-xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
+            <div class="p-4 bg-blue-500/20 rounded-full text-blue-400">
+                <i data-lucide="target" class="w-10 h-10"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-white mb-2">Plano de Ação de Alta Conversão</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Para equilibrar <strong>CPL Baixo</strong> com <strong>Alta Qualificação (MQL)</strong>, utilize campanhas de <strong>Geração de Cadastros (Lead Ads) nativas no Meta</strong>. Utilize vídeos formato Reels/Stories demonstrando detalhes premium do carro e aplique um formulário com 2 perguntas de pré-qualificação antes de captar o contacto.
+                </p>
+            </div>
+        </div>
+
+        <!-- Strategy Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Qualification Strategies -->
+            <div class="bg-slate-800 rounded-xl border border-slate-700 p-6">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-700">
+                    <i data-lucide="filter" class="text-emerald-400 w-6 h-6"></i>
+                    <h3 class="text-xl font-semibold text-white">Táticas para Aumentar a Qualificação (MQL)</h3>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Preço como Filtro</strong>
+                            <span class="text-slate-400 text-sm">Mostre a parcela inicial ou o valor total do veículo no próprio vídeo ou na segunda linha de texto para espantar curiosos.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Segmentação Lookalike (CRM)</strong>
+                            <span class="text-slate-400 text-sm">Crie Públicos Semelhantes (Lookalike) de 1% a 2% baseados na sua lista de clientes de alto valor que já compraram consigo.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Copy de Exclusividade</strong>
+                            <span class="text-slate-400 text-sm">Foque em segurança, procedência, laudo aprovado e histórico na concessionária oficial.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cost Reduction Strategies -->
+            <div class="bg-slate-800 rounded-xl border border-slate-700 p-6">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-700">
+                    <i data-lucide="trending-up" class="text-blue-400 w-6 h-6"></i>
+                    <h3 class="text-xl font-semibold text-white">Táticas para Reduzir o CPL / Custos</h3>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-blue-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Vídeos Dinâmicos (Reels/Stories)</strong>
+                            <span class="text-slate-400 text-sm">O Meta cobra um CPM (Custo por Mil Impressões) mais barato por vídeos. Mostre o ronco do motor, o ecrã interior e a textura dos bancos.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-blue-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Público Aberto (Broad) + IA</strong>
+                            <span class="text-slate-400 text-sm">Deixe o público amplo (ex: 30-60 anos) e permita que o criativo faça o papel de filtrar. O algoritmo otimiza melhor com orçamentos maiores em públicos vastos.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 w-2 h-2 rounded-full bg-blue-400 shrink-0"></div>
+                        <div>
+                            <strong class="block text-slate-200">Gatilhos de Escassez Real</strong>
+                            <span class="text-slate-400 text-sm">"Última unidade no stock com interior em pele terracota". A urgência aumenta o CTR e diminui imediatamente o CPL.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script para alternar as abas e inicializar os ícones -->
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Função para alternar as abas
+        function switchTab(tabName) {
+            const btnMetrics = document.getElementById('btn-metrics');
+            const btnTactics = document.getElementById('btn-tactics');
+            const contentMetrics = document.getElementById('content-metrics');
+            const contentTactics = document.getElementById('content-tactics');
+
+            // Classes base para os botões
+            const activeClasses = "px-4 py-2 rounded-md text-sm font-medium transition-all bg-blue-600 text-white shadow-md";
+            const inactiveClasses = "px-4 py-2 rounded-md text-sm font-medium transition-all text-slate-400 hover:text-white";
+
+            if (tabName === 'metrics') {
+                // Atualiza Botões
+                btnMetrics.className = activeClasses;
+                btnTactics.className = inactiveClasses;
+                
+                // Atualiza Conteúdo
+                contentMetrics.classList.remove('hidden');
+                contentTactics.classList.add('hidden');
+            } else if (tabName === 'tactics') {
+                // Atualiza Botões
+                btnTactics.className = activeClasses;
+                btnMetrics.className = inactiveClasses;
+                
+                // Atualiza Conteúdo
+                contentTactics.classList.remove('hidden');
+                contentMetrics.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
